@@ -53,3 +53,11 @@ General setup with touch designer we bring in the movie file. We then use Katan 
 
 Technical information about sphere:
 In case necessary the sphere uses AutoLed V3.0 for its bios control. Do not mess with this unless you know what you are doing. The USB port on the sphere only connects to control the BIOs. For display you must use the HDMI.
+
+
+
+
+## Contributors: 
+
+VIZA 628 class, Fall 2026
+Professor: Michael Gayk
