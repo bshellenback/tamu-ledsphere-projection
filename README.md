@@ -52,7 +52,7 @@ In the *Stage* context, create a camera and center it at the world origin.
 2. In the *Karma Render Settings*, set the resolution to 1536*782px or a multiple of those values.
     ** We are pretty certain the physical aspect ratio of the sphere is 1536*782 pixels. You can test higher resolutions, however, it may not have any effect on the final look on the sphere.
 3. Set the *Karma Render Settings* "Camera" parameter to the path to the camera we created with the lens shader.
-![image](https://github.com/bshellenback/tamu-ledsphere-projection/blob/main/readme_images/houdini/rendersettings.png)
+<img src="https://github.com/bshellenback/tamu-ledsphere-projection/blob/main/readme_images/houdini/rendersettings.png" width="200"/>
 
 
 Add your SOP networks, Karma materials, lighting, etc. to the stage.
