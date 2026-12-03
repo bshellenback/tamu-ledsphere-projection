@@ -1,0 +1,35 @@
+// Latlong render of a sphere's SURFACE: every pixel's ray starts outside
+// the sphere and hits its LED head-on, along the surface normal.
+#include <math.h>
+#pragma oplabel "LED Sphere Surface Lens"
+#pragma label radius "Sphere Radius"
+#pragma range  radius 0.01 10
+#pragma label mirror "Mirror U"
+
+cvex ledsphere_surface_lens(
+    // supplied by Karma
+    float x = 0;                 // -1..1 across the image
+    float y = 0;                 // -1..1 bottom to top
+    int   isRHS = 0;
+
+    // yours — these become parameters on the node
+    float radius = 0.5;          // sphere radius in scene units; camera sits at the center
+    int   mirror = 0;            // flip if text reads backwards on the hardware
+
+    // outputs
+    export vector  P = 0;
+    export vector  I = 0;
+    export vector2 clippingrange = {0.001, 1000000};
+)
+{
+    float lon = (mirror ? -x : x) * PI;     // image center = camera forward (-Z)
+    float lat = y * PI * 0.5;
+    // outward normal of the LED this pixel drives
+    vector d = set(-sin(lon) * cos(lat), sin(lat), -cos(lon) * cos(lat));
+
+    P = d * radius * 2;          // start outside the sphere...
+    I = -d;                      // ...and look straight at its surface
+    clippingrange = set(0.0001, radius * 4);  // USD cameras default near clip = 1, which would clip the hit
+
+    if (!isRHS) { P.z = -P.z; I.z = -I.z; }
+}

@@ -3,45 +3,55 @@
 
 # Sphere: Rendering Process 
 ## Houdini 21
-The goal of the process in Houdini is to render an equirectangular projection of the Houdini stage. This process allows the user to create a simulation on an actual sphere in the Houdini environment, and then render out using a polar lens. This is similar to how maps of the Earth are mapped into 2d space using equirectangular distortion:
+The goal of the process in Houdini is to render an equirectangular projection of the Houdini stage using the Karma renderer. This process allows the user to create a simulation on an actual sphere in the Houdini environment, and then render out using a polar lens. This is similar to how maps of the Earth are mapped into 2d space using equirectangular distortion:
 
 ![image](https://github.com/bshellenback/tamu-ledsphere-projection/blob/main/wikiimages-earth-11048.jpg)
+
+A similar process can be used for other DCC software.
 To fit it onto the sphere, the final resolution should be an **aspect ratio of: 1.9641**
 **The physical resolution of the sphere/final image output: 1536*782px**
 
 
 Starting from Houdini ver.21
-### General stage setup:
-Center your object/simulation/sphere at the world origin.
-In the Stage, center your camera at the world origin.
+
 ## LEDsphere_surface_lens.hda: 
 This HDA creates a modified version of the default Karma Physical Lens with polar projection. Where the original lens projected from the camera’s origin outward (projecting as if inside the sphere), the HDA projects from outward towards the camera (projecting as if outside the sphere). 
 ### How to install: 
-Download this HDA: 
-Or (if it doesn’t work), download this .vfl and compile to your version of Houdini:
-Compilation instructions:
-Copy the HDA to Documents/houdini{yourversion}/otls
-Create the otls folder if it doesn’t exist. It must be in the otls directory, not embedded to the project, as the renderer can’t find it if its only embedded into the file itself!
+1. Download ledsphere_sufrace_lens.hda
+2. Copy the HDA to your OTLs folder in your Houdini version (C:\Users\{username}\Documents\houdini{version xx.x}\otls) 
+    Create the otls folder if it doesn’t exist. It must be in the otls directory, not embedded to the project, as HUSK.exe can’t find it if its only embedded into the file itself!
+    Or, add the location of the HDA to your HOUDINI_OTLSCAN_PATH in houdini.env.
+
+Or (if it doesn’t work), download the .vfl and compile to your version of Houdini: 
+1. Open the Houdini Command Line
+2. Compile with ```vcc -O vop -l ledsphere_surface_lens.hda ledsphere_surface_lens.vfl```
 
 
-Install HDA as asset in file
-Create Scene Camera
-Create material network
-Add LEDSphere_lens node (searchable after installing library)
-assign lens node to Camera in Karma tab
-switch to CPU render to verify
-Rendering
-Add .hda file to /otls folder in Houdini(current version file)
-otls folder typically found in Documents/Houdini(current ver.)
-If otls folder doesnt exist, one can be created w/ the same name in the Houdini folder
-Close and reopen houdini
-Render with karma setup, make sure Camera with applied material is selected 
+## Houdini Stage setup:
+Center your object/simulation/sphere at the world origin.
+In the *Stage* context, create a camera and center it at the world origin.
+![image]()
 
+## Set up camera: 
+1. Create a material network in the *Stage* context. Inside the material network, search for ledsphere_surface_lens and add it to the network.
+![image]()
+![image]()
 
+2. Assign the lens material to the camera: 
+    1. Navigate to the Karma tab in the camera node parameters.
+    2. Press Set and Create, and enable "Use Lens Shader"
+    3. Press Set and Create, and paste the path to the ledsphere_surface_lens in your Material network
 
+3. Create a *Karma Render Settings* node, and set the "Engine Settings" to CPU Parameters. XPU rendering does not work with Karma lens shaders. Set the viewport render view to CPU to see the output in your viewport.
+![image]()
+4. In the *Karma Render Settings*, set the resolution to 1536*782px or a multiple of those values.
+    ** We are pretty certain the physical aspect ratio of the sphere is 1536*782 pixels. You can test higher resolutions, however, it may not have any effect on the final look on the sphere.
 
+5. Set the *Karma Render Settings* "Camera" parameter to the path to the camera we created with the lens shader.
 
+6. Add your SOP networks, Karma materials, lighting, etc. to the stage.
 
+At this point, the CPU render should be 
 
 Touch Designer
 
