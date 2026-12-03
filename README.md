@@ -5,7 +5,7 @@
 ## Houdini 21
 The goal of the process in Houdini is to render an equirectangular projection of the Houdini stage. This process allows the user to create a simulation on an actual sphere in the Houdini environment, and then render out using a polar lens. This is similar to how maps of the Earth are mapped into 2d space using equirectangular distortion:
 
-
+![image](https://github.com/bshellenback/tamu-ledsphere-projection/blob/main/wikiimages-earth-11048.jpg)
 To fit it onto the sphere, the final resolution should be an **aspect ratio of: 1.9641**
 **The physical resolution of the sphere/final image output: 1536*782px**
 
